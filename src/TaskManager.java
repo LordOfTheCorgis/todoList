@@ -26,6 +26,13 @@ public class TaskManager {
 
     public void setTasks(ArrayList<Task> loadedTasks) {
         this.tasks = loadedTasks;
-        nextId = tasks.size() + 1;
+        int maxId = 0;
+
+        for (Task t : tasks) {
+            if (t.getId() > maxId) {
+                maxId = t.getId();
+            }
+        }
+        nextId = maxId + 1;
     }
 }
